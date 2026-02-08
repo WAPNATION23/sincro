@@ -1,0 +1,110 @@
+rules_version = '2';
+
+// ============================================
+// REGLAS DE SEGURIDAD FIRESTORE - SINCRO APP
+// ============================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // ====== FUNCIONES HELPER ======
+    
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // Verifica que el usuario es miembro de la pareja
+    // Usa campos usuarios.el y usuarios.ella (como en AppContext.js)
+    function isMemberOfPair(parejaId) {
+      return isAuthenticated() && 
+        exists(/databases/$(database)/documents/parejas/$(parejaId)) &&
+        (get(/databases/$(database)/documents/parejas/$(parejaId)).data.usuarios.el == request.auth.uid ||
+         get(/databases/$(database)/documents/parejas/$(parejaId)).data.usuarios.ella == request.auth.uid);
+    }
+    
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+    
+    function isValidString(field, maxLength) {
+      return request.resource.data[field] is string && 
+             request.resource.data[field].size() <= maxLength;
+    }
+    
+    // ====== COLECCIÓN: CÓDIGOS DE VINCULACIÓN ======
+    match /codigos/{codigoId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated();
+      allow update: if isAuthenticated();
+      allow delete: if false;
+    }
+    
+    // ====== COLECCIÓN: USUARIOS ======
+    match /usuarios/{userId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && request.auth.uid == userId;
+      allow update: if isAuthenticated() && request.auth.uid == userId;
+      allow delete: if false;
+    }
+    
+    // ====== COLECCIÓN: PAREJAS ======
+    match /parejas/{parejaId} {
+      // Leer solo si es miembro (o durante creación/vinculación)
+      allow read: if isAuthenticated();
+      
+      // Crear: autenticado y el creador es usuarios.el 
+      allow create: if isAuthenticated() && 
+                    request.resource.data.usuarios.el == request.auth.uid;
+      
+      // Actualizar: miembro de la pareja O unirse (usuarios.ella == null -> set uid)
+      allow update: if isAuthenticated() && 
+                    (isMemberOfPair(parejaId) ||
+                     resource.data.usuarios.ella == null);
+      
+      allow delete: if false;
+      
+      // ====== SUBCOLECCIÓN: EVENTOS ======
+      match /eventos/{eventoId} {
+        allow read: if isMemberOfPair(parejaId);
+        allow create: if isMemberOfPair(parejaId) &&
+                      hasRequiredFields(['titulo', 'fecha']);
+        allow update: if isMemberOfPair(parejaId);
+        allow delete: if isMemberOfPair(parejaId);
+      }
+      
+      // ====== SUBCOLECCIÓN: GASTOS ======
+      match /gastos/{gastoId} {
+        allow read: if isMemberOfPair(parejaId);
+        allow create: if isMemberOfPair(parejaId) &&
+                      hasRequiredFields(['concepto', 'monto', 'pagadoPor']) &&
+                      request.resource.data.monto is number &&
+                      request.resource.data.monto >= 0 &&
+                      request.resource.data.monto <= 10000000;
+        allow update: if isMemberOfPair(parejaId);
+        allow delete: if isMemberOfPair(parejaId);
+      }
+      
+      // ====== SUBCOLECCIÓN: MENSAJES (CHAT) ======
+      // Usa campo "de" (no "remitente") como en AppContext.js
+      match /mensajes/{mensajeId} {
+        allow read: if isMemberOfPair(parejaId);
+        allow create: if isMemberOfPair(parejaId) &&
+                      hasRequiredFields(['texto', 'de', 'timestamp']) &&
+                      request.resource.data.de in ['el', 'ella'];
+        allow update: if false;
+        allow delete: if isMemberOfPair(parejaId);
+      }
+      
+      // ====== CUALQUIER OTRA SUBCOLECCIÓN (metas, fechas, album, etc) ======
+      match /{subcollection}/{document=**} {
+        allow read: if isMemberOfPair(parejaId);
+        allow write: if isMemberOfPair(parejaId);
+      }
+    }
+    
+    // ====== BLOQUEAR TODO LO DEMÁS ======
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

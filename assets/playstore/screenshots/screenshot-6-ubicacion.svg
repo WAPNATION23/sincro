@@ -1,0 +1,107 @@
+<svg width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#DC2626"/>
+      <stop offset="100%" style="stop-color:#B91C1C"/>
+    </linearGradient>
+  </defs>
+  
+  <rect width="1080" height="1920" fill="url(#bg)"/>
+  <circle cx="950" cy="200" r="180" fill="rgba(255,255,255,0.08)"/>
+  <circle cx="100" cy="1700" r="120" fill="rgba(255,255,255,0.08)"/>
+  
+  <text x="540" y="180" font-family="Arial Black, Arial, sans-serif" font-size="56" font-weight="900" fill="white" text-anchor="middle">💕 Sincro</text>
+  
+  <g transform="translate(140, 280)">
+    <rect x="0" y="0" width="800" height="1200" rx="50" fill="#1F2937"/>
+    <rect x="20" y="30" width="760" height="1140" rx="35" fill="#F8FAFC"/>
+    
+    <!-- Header -->
+    <rect x="20" y="30" width="760" height="120" rx="35" fill="#6366F1"/>
+    <text x="400" y="105" font-family="Arial, sans-serif" font-size="36" font-weight="bold" fill="white" text-anchor="middle">📍 ¿Dónde Estás?</text>
+    
+    <!-- Mapa simulado -->
+    <rect x="50" y="180" width="700" height="450" rx="20" fill="#E5E7EB"/>
+    
+    <!-- Grid del mapa -->
+    <g stroke="#D1D5DB" stroke-width="1">
+      <line x1="50" y1="280" x2="750" y2="280"/>
+      <line x1="50" y1="380" x2="750" y2="380"/>
+      <line x1="50" y1="480" x2="750" y2="480"/>
+      <line x1="200" y1="180" x2="200" y2="630"/>
+      <line x1="400" y1="180" x2="400" y2="630"/>
+      <line x1="600" y1="180" x2="600" y2="630"/>
+    </g>
+    
+    <!-- Calles -->
+    <rect x="100" y="320" width="600" height="30" rx="5" fill="#9CA3AF"/>
+    <rect x="350" y="200" width="30" height="400" rx="5" fill="#9CA3AF"/>
+    
+    <!-- Ubicación de ella (rosa) -->
+    <g transform="translate(280, 350)">
+      <circle cx="0" cy="0" r="50" fill="rgba(236,72,153,0.3)"/>
+      <circle cx="0" cy="0" r="30" fill="rgba(236,72,153,0.5)"/>
+      <circle cx="0" cy="-25" r="25" fill="#EC4899"/>
+      <text x="0" y="-18" font-size="24" text-anchor="middle">👩</text>
+      <path d="M0 0 L0 15 L-12 15 L0 30 L12 15 L0 15" fill="#EC4899"/>
+    </g>
+    
+    <!-- Ubicación de él (azul) -->
+    <g transform="translate(550, 280)">
+      <circle cx="0" cy="0" r="50" fill="rgba(99,102,241,0.3)"/>
+      <circle cx="0" cy="0" r="30" fill="rgba(99,102,241,0.5)"/>
+      <circle cx="0" cy="-25" r="25" fill="#6366F1"/>
+      <text x="0" y="-18" font-size="24" text-anchor="middle">👨</text>
+      <path d="M0 0 L0 15 L-12 15 L0 30 L12 15 L0 15" fill="#6366F1"/>
+    </g>
+    
+    <!-- Línea entre ubicaciones -->
+    <line x1="280" y1="350" x2="550" y2="280" stroke="#10B981" stroke-width="4" stroke-dasharray="10,5"/>
+    
+    <!-- Distancia -->
+    <rect x="350" y="290" width="120" height="40" rx="20" fill="#10B981"/>
+    <text x="410" y="318" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="white" text-anchor="middle">1.2 km</text>
+    
+    <!-- Info cards -->
+    <rect x="50" y="660" width="340" height="140" rx="20" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="2"/>
+    <circle cx="110" cy="730" r="35" fill="#6366F1"/>
+    <text x="110" y="742" font-size="32" text-anchor="middle">👨</text>
+    <text x="170" y="710" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#1F2937">Miguel</text>
+    <text x="170" y="740" font-family="Arial, sans-serif" font-size="16" fill="#6366F1">📍 Centro Comercial</text>
+    <text x="170" y="770" font-family="Arial, sans-serif" font-size="14" fill="#9CA3AF">Actualizado hace 2 min</text>
+    
+    <rect x="410" y="660" width="340" height="140" rx="20" fill="#FDF2F8" stroke="#FBCFE8" stroke-width="2"/>
+    <circle cx="470" cy="730" r="35" fill="#EC4899"/>
+    <text x="470" y="742" font-size="32" text-anchor="middle">👩</text>
+    <text x="530" y="710" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#1F2937">Ana</text>
+    <text x="530" y="740" font-family="Arial, sans-serif" font-size="16" fill="#EC4899">📍 Café Luna</text>
+    <text x="530" y="770" font-family="Arial, sans-serif" font-size="14" fill="#9CA3AF">Actualizado hace 1 min</text>
+    
+    <!-- Status -->
+    <rect x="50" y="830" width="700" height="100" rx="20" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="2"/>
+    <text x="400" y="875" font-family="Arial, sans-serif" font-size="22" fill="#059669" text-anchor="middle">✅ Ubicación compartida activa</text>
+    <text x="400" y="910" font-family="Arial, sans-serif" font-size="16" fill="#6B7280" text-anchor="middle">Ambos pueden ver la ubicación del otro en tiempo real</text>
+    
+    <!-- Buttons -->
+    <rect x="50" y="960" width="340" height="70" rx="15" fill="#6366F1"/>
+    <text x="220" y="1005" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="white" text-anchor="middle">📍 Ver en mapa grande</text>
+    
+    <rect x="410" y="960" width="340" height="70" rx="15" fill="white" stroke="#E5E7EB" stroke-width="2"/>
+    <text x="580" y="1005" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#1F2937" text-anchor="middle">🔔 Notificar llegada</text>
+    
+    <!-- Nav bar -->
+    <rect x="20" y="1120" width="760" height="50" fill="white"/>
+    <g font-size="32" text-anchor="middle">
+      <text x="120" y="1155">🏠</text>
+      <text x="280" y="1155">📅</text>
+      <text x="440" y="1155">💬</text>
+      <text x="600" y="1155">💰</text>
+      <text x="700" y="1155" fill="#6366F1">✨</text>
+    </g>
+  </g>
+  
+  <text x="540" y="1620" font-family="Arial, sans-serif" font-size="48" font-weight="bold" fill="white" text-anchor="middle">"Siempre cerca de ti"</text>
+  <text x="540" y="1700" font-family="Arial, sans-serif" font-size="32" fill="rgba(255,255,255,0.8)" text-anchor="middle">Ubicación • Tiempo real • Tranquilidad</text>
+  <text x="540" y="1820" font-size="60" text-anchor="middle">📍</text>
+  
+</svg>

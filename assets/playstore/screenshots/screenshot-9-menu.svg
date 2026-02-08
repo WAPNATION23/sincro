@@ -1,0 +1,123 @@
+<svg width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#6366F1"/>
+      <stop offset="100%" style="stop-color:#4F46E5"/>
+    </linearGradient>
+  </defs>
+  
+  <rect width="1080" height="1920" fill="url(#bg)"/>
+  <circle cx="950" cy="200" r="180" fill="rgba(255,255,255,0.08)"/>
+  <circle cx="100" cy="1700" r="120" fill="rgba(255,255,255,0.08)"/>
+  
+  <text x="540" y="180" font-family="Arial Black, Arial, sans-serif" font-size="56" font-weight="900" fill="white" text-anchor="middle">💕 Sincro</text>
+  
+  <g transform="translate(140, 280)">
+    <rect x="0" y="0" width="800" height="1200" rx="50" fill="#1F2937"/>
+    <rect x="20" y="30" width="760" height="1140" rx="35" fill="#F8FAFC"/>
+    
+    <!-- Header -->
+    <rect x="20" y="30" width="760" height="120" rx="35" fill="#6366F1"/>
+    <text x="400" y="100" font-family="Arial, sans-serif" font-size="36" font-weight="bold" fill="white" text-anchor="middle">✨ Más Funciones</text>
+    <text x="400" y="130" font-family="Arial, sans-serif" font-size="16" fill="rgba(255,255,255,0.8)" text-anchor="middle">Herramientas extra para su relación</text>
+    
+    <!-- Option 1: Metas en Pareja -->
+    <g transform="translate(50, 180)">
+      <rect x="0" y="0" width="700" height="100" rx="20" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="2"/>
+      <circle cx="60" cy="50" r="35" fill="#6366F1"/>
+      <text x="60" y="60" font-size="28" text-anchor="middle">🎯</text>
+      <text x="120" y="40" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#1F2937">Metas en Pareja</text>
+      <text x="120" y="65" font-family="Arial, sans-serif" font-size="14" fill="#6B7280">Ahorren juntos para sus sueños</text>
+      <text x="660" y="55" font-family="Arial, sans-serif" font-size="24" fill="#9CA3AF">›</text>
+    </g>
+    
+    <!-- Option 2: Fechas Especiales -->
+    <g transform="translate(50, 295)">
+      <rect x="0" y="0" width="700" height="100" rx="20" fill="#FDF2F8" stroke="#FBCFE8" stroke-width="2"/>
+      <circle cx="60" cy="50" r="35" fill="#EC4899"/>
+      <text x="60" y="60" font-size="28" text-anchor="middle">💕</text>
+      <text x="120" y="40" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#1F2937">Fechas Especiales</text>
+      <text x="120" y="65" font-family="Arial, sans-serif" font-size="14" fill="#6B7280">Nunca olviden un aniversario</text>
+      <text x="660" y="55" font-family="Arial, sans-serif" font-size="24" fill="#9CA3AF">›</text>
+    </g>
+    
+    <!-- Option 3: Ruleta -->
+    <g transform="translate(50, 410)">
+      <rect x="0" y="0" width="700" height="100" rx="20" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="2"/>
+      <circle cx="60" cy="50" r="35" fill="#10B981"/>
+      <text x="60" y="60" font-size="28" text-anchor="middle">🎲</text>
+      <text x="120" y="40" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#1F2937">¿Qué Hacemos?</text>
+      <text x="120" y="65" font-family="Arial, sans-serif" font-size="14" fill="#6B7280">Ruleta para decidir juntos</text>
+      <text x="660" y="55" font-family="Arial, sans-serif" font-size="24" fill="#9CA3AF">›</text>
+    </g>
+    
+    <!-- Option 4: Escucha Juntos (PREMIUM) -->
+    <g transform="translate(50, 525)">
+      <rect x="0" y="0" width="700" height="100" rx="20" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="2"/>
+      <circle cx="60" cy="50" r="35" fill="#8B5CF6"/>
+      <text x="60" y="60" font-size="28" text-anchor="middle">🎵</text>
+      <text x="120" y="40" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#1F2937">Escucha Juntos</text>
+      <text x="120" y="65" font-family="Arial, sans-serif" font-size="14" fill="#6B7280">YouTube y música sincronizada</text>
+      <rect x="320" y="25" width="80" height="24" rx="12" fill="#8B5CF6"/>
+      <text x="360" y="42" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="white" text-anchor="middle">PREMIUM</text>
+      <text x="660" y="55" font-family="Arial, sans-serif" font-size="24" fill="#9CA3AF">›</text>
+    </g>
+    
+    <!-- Option 5: Álbum -->
+    <g transform="translate(50, 640)">
+      <rect x="0" y="0" width="700" height="100" rx="20" fill="#FFFBEB" stroke="#FDE68A" stroke-width="2"/>
+      <circle cx="60" cy="50" r="35" fill="#F59E0B"/>
+      <text x="60" y="60" font-size="28" text-anchor="middle">📸</text>
+      <text x="120" y="40" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#1F2937">Nuestro Álbum</text>
+      <text x="120" y="65" font-family="Arial, sans-serif" font-size="14" fill="#6B7280">Fotos de sus momentos especiales</text>
+      <text x="660" y="55" font-family="Arial, sans-serif" font-size="24" fill="#9CA3AF">›</text>
+    </g>
+    
+    <!-- Option 6: Ubicación (PREMIUM) -->
+    <g transform="translate(50, 755)">
+      <rect x="0" y="0" width="700" height="100" rx="20" fill="#FEF2F2" stroke="#FECACA" stroke-width="2"/>
+      <circle cx="60" cy="50" r="35" fill="#EF4444"/>
+      <text x="60" y="60" font-size="28" text-anchor="middle">📍</text>
+      <text x="120" y="40" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#1F2937">¿Dónde Estás?</text>
+      <text x="120" y="65" font-family="Arial, sans-serif" font-size="14" fill="#6B7280">Ubicación en tiempo real</text>
+      <rect x="290" y="25" width="80" height="24" rx="12" fill="#EF4444"/>
+      <text x="330" y="42" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="white" text-anchor="middle">PREMIUM</text>
+      <text x="660" y="55" font-family="Arial, sans-serif" font-size="24" fill="#9CA3AF">›</text>
+    </g>
+    
+    <!-- Option 7: Mini Juegos (NUEVO) -->
+    <g transform="translate(50, 870)">
+      <rect x="0" y="0" width="700" height="100" rx="20" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="3"/>
+      <circle cx="60" cy="50" r="35" fill="#10B981"/>
+      <text x="60" y="60" font-size="28" text-anchor="middle">🎮</text>
+      <text x="120" y="40" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#1F2937">Mini Juegos</text>
+      <text x="120" y="65" font-family="Arial, sans-serif" font-size="14" fill="#6B7280">¡Jueguen juntos en tiempo real!</text>
+      <rect x="260" y="25" width="70" height="24" rx="12" fill="#F59E0B"/>
+      <text x="295" y="42" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="white" text-anchor="middle">NUEVO</text>
+      <text x="660" y="55" font-family="Arial, sans-serif" font-size="24" fill="#9CA3AF">›</text>
+    </g>
+    
+    <!-- Settings button -->
+    <g transform="translate(50, 1000)">
+      <rect x="0" y="0" width="700" height="80" rx="15" fill="#F3F4F6"/>
+      <text x="60" y="50" font-size="24" text-anchor="middle">⚙️</text>
+      <text x="120" y="48" font-family="Arial, sans-serif" font-size="18" fill="#6B7280">Configuración</text>
+      <text x="660" y="48" font-family="Arial, sans-serif" font-size="24" fill="#9CA3AF">›</text>
+    </g>
+    
+    <!-- Nav bar -->
+    <rect x="20" y="1120" width="760" height="50" fill="white"/>
+    <g font-size="32" text-anchor="middle">
+      <text x="120" y="1155">🏠</text>
+      <text x="280" y="1155">📅</text>
+      <text x="440" y="1155">💬</text>
+      <text x="600" y="1155">💰</text>
+      <text x="700" y="1155" fill="#6366F1">✨</text>
+    </g>
+  </g>
+  
+  <text x="540" y="1620" font-family="Arial, sans-serif" font-size="48" font-weight="bold" fill="white" text-anchor="middle">"Todo en un solo lugar"</text>
+  <text x="540" y="1700" font-family="Arial, sans-serif" font-size="32" fill="rgba(255,255,255,0.8)" text-anchor="middle">7+ funciones • Premium • Mini Juegos</text>
+  <text x="540" y="1820" font-size="60" text-anchor="middle">✨</text>
+  
+</svg>

@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "271432027400",
+    "project_id": "my-partner-71349",
+    "storage_bucket": "my-partner-71349.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:271432027400:android:dbfea595052890bdf8f0bd",
+        "android_client_info": {
+          "package_name": "com.wapnation.sincro"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "271432027400-ub1msvbelrhnipgfi92qj04eko2jqfq7.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCYb_-DnLIAMsyObsRRxJ-YH25Zg_zDz04"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "271432027400-ub1msvbelrhnipgfi92qj04eko2jqfq7.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,29 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#6366F1"/>
+      <stop offset="100%" style="stop-color:#8B5CF6"/>
+    </linearGradient>
+    <linearGradient id="heart" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#EC4899"/>
+      <stop offset="100%" style="stop-color:#F472B6"/>
+    </linearGradient>
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="6" stdDeviation="12" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  
+  <rect width="512" height="512" rx="90" fill="url(#bg)"/>
+  <circle cx="400" cy="120" r="70" fill="rgba(255,255,255,0.1)"/>
+  <circle cx="100" cy="400" r="50" fill="rgba(255,255,255,0.1)"/>
+  
+  <g transform="translate(256, 195)" filter="url(#shadow)">
+    <path d="M0 55 C0 55, -90 0, -90 -35 C-90 -80, -45 -90, 0 -45 C45 -90, 90 -80, 90 -35 C90 0, 0 55, 0 55" 
+          fill="url(#heart)" transform="scale(1.9)"/>
+  </g>
+  
+  <ellipse cx="195" cy="155" rx="12" ry="22" fill="rgba(255,255,255,0.5)" transform="rotate(-25 195 155)"/>
+  
+  <text x="256" y="410" font-family="Arial Black, Arial, sans-serif" font-size="68" font-weight="900" fill="white" text-anchor="middle" letter-spacing="3">Sincro</text>
+  <rect x="156" y="430" width="200" height="4" rx="2" fill="rgba(255,255,255,0.6)"/>
+</svg>

@@ -1,0 +1,59 @@
+<!-- 
+  Icono HD para Google Play Store
+  Tamaño: 512 x 512 px
+  
+  Exportar como PNG con fondo sólido (sin transparencia para Play Store)
+-->
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="iconBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#6366F1"/>
+      <stop offset="100%" style="stop-color:#8B5CF6"/>
+    </linearGradient>
+    <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#EC4899"/>
+      <stop offset="100%" style="stop-color:#F472B6"/>
+    </linearGradient>
+    <!-- Sombra para el corazón -->
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="15" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  
+  <!-- Fondo con esquinas redondeadas (Google Play style) -->
+  <rect width="512" height="512" rx="100" fill="url(#iconBg)"/>
+  
+  <!-- Círculos decorativos sutiles -->
+  <circle cx="420" cy="100" r="80" fill="rgba(255,255,255,0.1)"/>
+  <circle cx="80" cy="420" r="60" fill="rgba(255,255,255,0.1)"/>
+  
+  <!-- Corazón principal con efecto 3D -->
+  <g transform="translate(256, 200)" filter="url(#shadow)">
+    <!-- Corazón -->
+    <path d="M0 60 
+             C0 60, -100 0, -100 -40 
+             C-100 -90, -50 -100, 0 -50 
+             C50 -100, 100 -90, 100 -40 
+             C100 0, 0 60, 0 60" 
+          fill="url(#heartGrad)"
+          transform="scale(1.8)"/>
+  </g>
+  
+  <!-- Destellos en el corazón -->
+  <ellipse cx="200" cy="170" rx="15" ry="25" fill="rgba(255,255,255,0.4)" transform="rotate(-30 200 170)"/>
+  
+  <!-- Texto "Sincro" debajo del corazón -->
+  <text x="256" y="420" 
+        font-family="Arial, Helvetica, sans-serif" 
+        font-size="72" 
+        font-weight="800" 
+        fill="white" 
+        text-anchor="middle"
+        letter-spacing="2">
+    Sincro
+  </text>
+  
+  <!-- Línea decorativa debajo -->
+  <line x1="156" y1="445" x2="356" y2="445" stroke="rgba(255,255,255,0.5)" stroke-width="3" stroke-linecap="round"/>
+  
+</svg>

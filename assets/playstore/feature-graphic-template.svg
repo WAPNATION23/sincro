@@ -1,0 +1,61 @@
+<!-- 
+  Feature Graphic Template para Sincro
+  Tamaño: 1024 x 500 px
+  
+  Abre este SVG en Figma, Canva o cualquier editor
+  y expórtalo como PNG
+-->
+<svg width="1024" height="500" viewBox="0 0 1024 500" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#6366F1"/>
+      <stop offset="100%" style="stop-color:#8B5CF6"/>
+    </linearGradient>
+    <linearGradient id="heartGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#EC4899"/>
+      <stop offset="100%" style="stop-color:#F472B6"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Fondo -->
+  <rect width="1024" height="500" fill="url(#bgGradient)"/>
+  
+  <!-- Círculos decorativos -->
+  <circle cx="900" cy="100" r="150" fill="rgba(255,255,255,0.1)"/>
+  <circle cx="100" cy="400" r="100" fill="rgba(255,255,255,0.1)"/>
+  <circle cx="800" cy="450" r="80" fill="rgba(255,255,255,0.05)"/>
+  
+  <!-- Corazón grande -->
+  <g transform="translate(750, 180)">
+    <path d="M50 90 C50 90, 0 50, 0 25 C0 0, 25 0, 50 25 C75 0, 100 0, 100 25 C100 50, 50 90, 50 90" 
+          fill="url(#heartGradient)" 
+          transform="scale(1.5)"/>
+  </g>
+  
+  <!-- Logo y texto principal -->
+  <text x="80" y="150" font-family="Arial, sans-serif" font-size="72" font-weight="800" fill="white">
+    💕 Sincro
+  </text>
+  
+  <text x="80" y="200" font-family="Arial, sans-serif" font-size="28" fill="rgba(255,255,255,0.9)">
+    Tu agenda de pareja
+  </text>
+  
+  <!-- Features -->
+  <g transform="translate(80, 260)" font-family="Arial, sans-serif" font-size="22" fill="rgba(255,255,255,0.95)">
+    <text y="0">✓ Chat sincronizado en tiempo real</text>
+    <text y="40">✓ Calendario y gastos compartidos</text>
+    <text y="80">✓ Semáforo emocional</text>
+    <text y="120">✓ Mini juegos para dos 🎮</text>
+  </g>
+  
+  <!-- Mockup placeholder (reemplazar con imagen real) -->
+  <rect x="620" y="120" width="160" height="300" rx="20" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+  <text x="660" y="280" font-family="Arial, sans-serif" font-size="14" fill="rgba(255,255,255,0.7)">[Mockup]</text>
+  
+  <!-- Emoji decorativos -->
+  <text x="550" y="400" font-size="40">👫</text>
+  <text x="920" y="350" font-size="30">💬</text>
+  <text x="50" y="450" font-size="25">📅</text>
+  
+</svg>

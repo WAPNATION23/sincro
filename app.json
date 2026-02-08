@@ -1,0 +1,62 @@
+﻿{
+  "expo": {
+    "name": "Sincro - Agenda de Pareja",
+    "slug": "sincro",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#6366F1"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.waapnation.sincro",
+      "buildNumber": "1",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Sincro necesita acceso a la cámara para tomar fotos y compartirlas con tu pareja",
+        "NSPhotoLibraryUsageDescription": "Sincro necesita acceso a tus fotos para compartirlas con tu pareja"
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#6366F1"
+      },
+      "package": "com.waapnation.sincro",
+      "versionCode": 2,
+      "edgeToEdgeEnabled": true,
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.RECEIVE_SMS",
+        "android.permission.READ_PHONE_STATE"
+      ],
+      "googleServicesFile": "./google-services.json"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "8431ee05-c70f-431c-aef7-852825b010af"
+      }
+    },
+    "owner": "waapnation",
+    "description": "La app perfecta para parejas. Organiza tu agenda juntos, comparte gastos, chatea, juega mini juegos y mantente sincronizado con quien más quieres.",
+    "githubUrl": "https://github.com/waapnation/sincro",
+    "privacy": "public",
+    "updates": {
+      "fallbackToCacheTimeout": 0,
+      "url": "https://u.expo.dev/8431ee05-c70f-431c-aef7-852825b010af"
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    }
+  }
+}

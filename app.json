@@ -14,7 +14,7 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.waapnation.sincro",
+      "bundleIdentifier": "com.wapnation.sincro",
       "buildNumber": "1",
       "infoPlist": {
         "NSCameraUsageDescription": "Sincro necesita acceso a la cámara para tomar fotos y compartirlas con tu pareja",
@@ -26,7 +26,7 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#6366F1"
       },
-      "package": "com.waapnation.sincro",
+      "package": "com.wapnation.sincro",
       "versionCode": 2,
       "edgeToEdgeEnabled": true,
       "permissions": [

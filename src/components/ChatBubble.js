@@ -113,12 +113,23 @@ export default function ChatBubble() {
           styles.burbujaMensaje,
           esMio ? styles.burbujaMia : styles.burbujaOtra
         ]}>
-          <Text style={[
-            styles.mensajeTexto,
-            esMio && styles.mensajeTextoMio
-          ]}>
-            {mensaje.texto}
-          </Text>
+          {mensaje.imagenLocal || mensaje.fotoUrl ? (
+            <Text style={[
+              styles.mensajeTexto,
+              esMio && styles.mensajeTextoMio,
+              { fontStyle: 'italic' }
+            ]}>
+              📷 Foto compartida
+            </Text>
+          ) : null}
+          {mensaje.texto ? (
+            <Text style={[
+              styles.mensajeTexto,
+              esMio && styles.mensajeTextoMio
+            ]}>
+              {mensaje.texto}
+            </Text>
+          ) : null}
           <Text style={styles.horaTexto}>{formatearHora(mensaje.timestamp)}</Text>
         </View>
       </View>

@@ -23,6 +23,7 @@
       "channel": "internal-testing"
     },
     "closed-testing": {
+      "autoIncrement": true,
       "distribution": "store",
       "android": {
         "buildType": "app-bundle"

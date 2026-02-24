@@ -201,7 +201,7 @@ export default function MetasScreen() {
               💰 Aportación de {aportacionModal.quien === 'el' ? pareja.el.nombre : pareja.ella?.nombre}
             </Text>
             <Text style={{ color: '#6B7280', marginBottom: 12, textAlign: 'center' }}>
-              ¿Cuánto aporta para "{aportacionModal.meta?.titulo}"?
+              {`¿Cuánto aporta para "${aportacionModal.meta?.titulo || ''}"?`}
             </Text>
             <TextInput
               style={styles.input}

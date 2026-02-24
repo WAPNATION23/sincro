@@ -1,23 +1,23 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Alert } from 'react-native';
-import { auth, db } from '../config/firebase';
+import { auth, db, storage } from '../config/firebase';
 import { signInAnonymously, onAuthStateChanged } from 'firebase/auth';
+import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import {
   doc,
   collection,
-  setDoc,
-  getDoc,
   onSnapshot,
   addDoc,
   deleteDoc,
   updateDoc,
+  runTransaction,
   query,
   orderBy,
   serverTimestamp,
   writeBatch,
 } from 'firebase/firestore';
-import { sanitizeString, isValidMonto, validarGasto, validarMensaje, chatRateLimiter } from '../utils/security';
+import { sanitizeString, isValidMonto, generarCodigoSeguro, chatRateLimiter } from '../utils/security';
 
 const AppContext = createContext();
 
@@ -159,8 +159,13 @@ export function AppProvider({ children }) {
           if (data.album) setAlbum(data.album);
           if (data.isPremium) setIsPremium(data.isPremium);
           // Ubicación: leer la del otro usuario
-          const otraUbicacion = usuarioActual === 'el' ? data.ubicacion_ella : data.ubicacion_el;
-          if (otraUbicacion) setUbicacionPareja(otraUbicacion);
+          const otraUbicacion =
+            usuarioActual === 'el'
+              ? data.ubicacion_ella
+              : usuarioActual === 'ella'
+                ? data.ubicacion_el
+                : null;
+          setUbicacionPareja(otraUbicacion || null);
         }
       }, (error) => {
         Alert.alert('Error de sincronización', 'Hubo un problema cargando los datos. Reinicia la app.');
@@ -209,44 +214,72 @@ export function AppProvider({ children }) {
     return () => {
       unsubscribers.forEach(unsub => unsub());
     };
-  }, [parejaId, vinculado]);
+  }, [parejaId, vinculado, usuarioActual]);
 
   // ====== VINCULACIÓN ======
+  const normalizarCodigoVinculacion = (codigo = '') =>
+    codigo.toString().toUpperCase().trim().replace(/[^A-Z0-9-]/g, '');
+
   const generarCodigo = () => {
-    const palabras = ['AMOR', 'LUNA', 'SOUL', 'VIDA', 'SYNC', 'DUOS', 'PAIR', 'LOVE'];
-    const palabra = palabras[Math.floor(Math.random() * palabras.length)];
-    const numero = Math.floor(1000 + Math.random() * 9000);
-    return `${palabra}-${numero}`;
+    const codigoSeguro = generarCodigoSeguro();
+    return codigoSeguro.toUpperCase();
   };
 
   const crearPareja = async () => {
     if (!user) throw new Error('No autenticado');
 
-    const codigo = generarCodigo();
-    const nuevaParejaId = `pareja_${Date.now()}`;
+    let codigo = null;
+    let nuevaParejaId = null;
+    const maxIntentos = 10;
 
-    // Crear documento de pareja
-    await setDoc(doc(db, 'parejas', nuevaParejaId), {
-      pareja: PAREJA_DEFAULT,
-      estadoEmocional: { el: 'verde', ella: 'verde' },
-      listas: LISTAS_DEFAULT,
-      creadoEn: serverTimestamp(),
-      usuarios: {
-        el: user.uid,
-        ella: null
-      },
-      completa: false, // La pareja NO está completa hasta que se una el otro
-    });
+    for (let intento = 0; intento < maxIntentos; intento += 1) {
+      const codigoCandidato = generarCodigo();
+      const parejaRef = doc(collection(db, 'parejas'));
+      const codigoRef = doc(db, 'codigos', codigoCandidato);
 
-    // Crear código de vinculación
-    await setDoc(doc(db, 'codigos', codigo), {
-      parejaId: nuevaParejaId,
-      creadoPor: user.uid,
-      creadoEn: serverTimestamp(),
-      usado: false
-    });
+      try {
+        await runTransaction(db, async (transaction) => {
+          const codigoSnap = await transaction.get(codigoRef);
+          if (codigoSnap.exists()) {
+            throw new Error('CODIGO_OCUPADO');
+          }
 
-    // Guardar localmente PERO NO marcar como vinculado aún
+          transaction.set(parejaRef, {
+            pareja: PAREJA_DEFAULT,
+            estadoEmocional: { el: 'verde', ella: 'verde' },
+            listas: LISTAS_DEFAULT,
+            creadoEn: serverTimestamp(),
+            usuarios: {
+              el: user.uid,
+              ella: null
+            },
+            completa: false, // La pareja no está completa hasta que se una el otro
+          });
+
+          transaction.set(codigoRef, {
+            parejaId: parejaRef.id,
+            creadoPor: user.uid,
+            creadoEn: serverTimestamp(),
+            usado: false
+          });
+        });
+
+        codigo = codigoCandidato;
+        nuevaParejaId = parejaRef.id;
+        break;
+      } catch (error) {
+        if (error?.message === 'CODIGO_OCUPADO') {
+          continue;
+        }
+        throw error;
+      }
+    }
+
+    if (!codigo || !nuevaParejaId) {
+      throw new Error('No se pudo generar un código único. Intenta de nuevo.');
+    }
+
+    // Guardar localmente pero NO marcar como vinculado aún
     await AsyncStorage.setItem(PAREJA_ID_KEY, nuevaParejaId);
     await AsyncStorage.setItem(USUARIO_KEY, 'el');
 
@@ -256,7 +289,6 @@ export function AppProvider({ children }) {
 
     return codigo;
   };
-
   // Función para confirmar vinculación (cuando la pareja se une)
   const confirmarVinculacion = async () => {
     setVinculado(true);
@@ -265,40 +297,102 @@ export function AppProvider({ children }) {
   const unirseAPareja = async (codigo) => {
     if (!user) throw new Error('No autenticado');
 
-    // Buscar código
-    const codigoRef = doc(db, 'codigos', codigo.toUpperCase());
-    const codigoSnap = await getDoc(codigoRef);
+    const codigoInput = normalizarCodigoVinculacion(codigo);
+    if (!codigoInput) {
+      throw new Error('Código no válido');
+    }
 
-    if (!codigoSnap.exists()) {
+    const codigoCandidatos = Array.from(new Set([
+      codigoInput,
+      codigoInput.replace(/-/g, ''),
+    ])).filter(Boolean);
+
+    let parejaDestinoId = null;
+    let ultimoError = null;
+
+    const intentarVinculacion = async (codigoDocId) => {
+      let parejaIdTransaccion = null;
+
+      await runTransaction(db, async (transaction) => {
+        const codigoRef = doc(db, 'codigos', codigoDocId);
+        const codigoSnap = await transaction.get(codigoRef);
+
+        if (!codigoSnap.exists()) {
+          throw new Error('CODIGO_NO_ENCONTRADO');
+        }
+
+        const codigoData = codigoSnap.data();
+        if (codigoData.usado) {
+          throw new Error('CODIGO_USADO');
+        }
+
+        const parejaRef = doc(db, 'parejas', codigoData.parejaId);
+        const parejaSnap = await transaction.get(parejaRef);
+
+        if (!parejaSnap.exists()) {
+          throw new Error('PAREJA_NO_ENCONTRADA');
+        }
+
+        const parejaData = parejaSnap.data();
+        if (parejaData?.usuarios?.el === user.uid) {
+          throw new Error('MISMO_USUARIO');
+        }
+
+        if (parejaData?.completa === true || parejaData?.usuarios?.ella) {
+          throw new Error('PAREJA_COMPLETA');
+        }
+
+        transaction.update(codigoRef, {
+          usado: true,
+          usadoPor: user.uid,
+          usadoEn: serverTimestamp(),
+        });
+
+        transaction.update(parejaRef, {
+          'usuarios.ella': user.uid,
+          completa: true,
+        });
+
+        parejaIdTransaccion = codigoData.parejaId;
+      });
+
+      return parejaIdTransaccion;
+    };
+
+    for (const codigoDocId of codigoCandidatos) {
+      try {
+        parejaDestinoId = await intentarVinculacion(codigoDocId);
+        break;
+      } catch (error) {
+        if (error?.message === 'CODIGO_NO_ENCONTRADO') {
+          ultimoError = error;
+          continue;
+        }
+        ultimoError = error;
+        break;
+      }
+    }
+
+    if (!parejaDestinoId) {
+      if (ultimoError?.message === 'CODIGO_USADO' || ultimoError?.message === 'PAREJA_COMPLETA') {
+        throw new Error('Este código ya fue usado');
+      }
+      if (ultimoError?.message === 'MISMO_USUARIO') {
+        throw new Error('Este código fue generado en este mismo dispositivo. Usa el código en el otro celular.');
+      }
       throw new Error('Código no encontrado');
     }
 
-    const codigoData = codigoSnap.data();
-    if (codigoData.usado) {
-      throw new Error('Este código ya fue usado');
-    }
-
-    // Marcar código como usado
-    await updateDoc(codigoRef, { usado: true });
-
-    // Actualizar pareja con el segundo usuario Y marcar como completa
-    const parejaRef = doc(db, 'parejas', codigoData.parejaId);
-    await updateDoc(parejaRef, {
-      'usuarios.ella': user.uid,
-      completa: true, // ¡Ahora la pareja está completa!
-    });
-
     // Guardar localmente
-    await AsyncStorage.setItem(PAREJA_ID_KEY, codigoData.parejaId);
+    await AsyncStorage.setItem(PAREJA_ID_KEY, parejaDestinoId);
     await AsyncStorage.setItem(USUARIO_KEY, 'ella');
 
-    setParejaId(codigoData.parejaId);
+    setParejaId(parejaDestinoId);
     setUsuarioActual('ella');
     setVinculado(true);
 
     return true;
   };
-
   // ====== PAREJA ======
   const actualizarPareja = async (quien, datos) => {
     try {
@@ -550,7 +644,8 @@ export function AppProvider({ children }) {
 
   const actualizarProgresoMeta = async (metaId, quien, monto) => {
     try {
-      if (!isValidMonto(monto)) {
+      const montoNum = typeof monto === 'number' ? monto : parseFloat(monto);
+      if (!isValidMonto(montoNum)) {
         Alert.alert('Error', 'Monto inválido');
         return;
       }
@@ -559,7 +654,7 @@ export function AppProvider({ children }) {
           return {
             ...meta,
             [quien === 'el' ? 'aportacionEl' : 'aportacionElla']:
-              (meta[quien === 'el' ? 'aportacionEl' : 'aportacionElla'] || 0) + monto,
+              (meta[quien === 'el' ? 'aportacionEl' : 'aportacionElla'] || 0) + montoNum,
           };
         }
         return meta;
@@ -649,7 +744,16 @@ export function AppProvider({ children }) {
       };
 
       if (imagenLocal) {
-        mensajeData.imagenLocal = imagenLocal;
+        let finalUri = imagenLocal;
+        if (finalUri && !finalUri.startsWith('http')) {
+          const response = await fetch(finalUri);
+          const blob = await response.blob();
+          const filename = `chat_images/${parejaId}/${Date.now()}_${Math.random().toString(36).substring(7)}`;
+          const fileRef = ref(storage, filename);
+          await uploadBytes(fileRef, blob);
+          finalUri = await getDownloadURL(fileRef);
+        }
+        mensajeData.imagenLocal = finalUri;
       }
 
       await addDoc(collection(db, 'parejas', parejaId, 'mensajes'), mensajeData);
@@ -662,14 +766,23 @@ export function AppProvider({ children }) {
     try {
       if (!parejaId || !usuarioActual) return;
 
+      // Subir imagen a Firebase Storage
+      const response = await fetch(imageUri);
+      const blob = await response.blob();
+      const filename = `chat_images/${parejaId}/${Date.now()}_${Math.random().toString(36).substring(7)}`;
+      const fileRef = ref(storage, filename);
+      await uploadBytes(fileRef, blob);
+      const downloadURL = await getDownloadURL(fileRef);
+
       await addDoc(collection(db, 'parejas', parejaId, 'mensajes'), {
         texto: '',
         de: usuarioActual,
         timestamp: serverTimestamp(),
         leido: false,
-        imagenLocal: imageUri,
+        imagenLocal: downloadURL, // Guardamos la URL remota en lugar de la local
       });
     } catch (error) {
+      console.error("Error al enviar foto:", error);
       Alert.alert('Error', 'No se pudo enviar la foto.');
     }
   };
@@ -709,12 +822,26 @@ export function AppProvider({ children }) {
   // ====== ÁLBUM DE FOTOS COMPARTIDO ======
   const agregarFotoAlbum = async (fotoData) => {
     try {
-      const nuevoAlbum = [...album, fotoData];
+      let finalUri = fotoData.uri;
+      
+      // Si es una URI local, la subimos a Storage
+      if (finalUri && !finalUri.startsWith('http')) {
+        const response = await fetch(finalUri);
+        const blob = await response.blob();
+        const filename = `album_images/${parejaId || 'local'}/${Date.now()}_${Math.random().toString(36).substring(7)}`;
+        const fileRef = ref(storage, filename);
+        await uploadBytes(fileRef, blob);
+        finalUri = await getDownloadURL(fileRef);
+      }
+
+      const nuevaFotoData = { ...fotoData, uri: finalUri };
+      const nuevoAlbum = [...album, nuevaFotoData];
       setAlbum(nuevoAlbum);
       if (parejaId) {
         await updateDoc(doc(db, 'parejas', parejaId), { album: nuevoAlbum });
       }
     } catch (error) {
+      console.error("Error al guardar foto en álbum:", error);
       Alert.alert('Error', 'No se pudo guardar la foto en el álbum.');
     }
   };
@@ -746,6 +873,17 @@ export function AppProvider({ children }) {
     }
   };
 
+  const detenerCompartirUbicacion = async () => {
+    try {
+      if (!parejaId || !usuarioActual) return;
+      await updateDoc(doc(db, 'parejas', parejaId), {
+        [`ubicacion_${usuarioActual}`]: null,
+      });
+    } catch (error) {
+      // Silent error for location updates
+    }
+  };
+
   // ====== RESET ======
   const resetearTodo = async () => {
     try {
@@ -758,7 +896,16 @@ export function AppProvider({ children }) {
       setGastos([]);
       setListas(LISTAS_DEFAULT);
       setMensajes([]);
+      setDibujosDashboard([]);
+      setDibujosChat([]);
       setEstadoEmocional({ el: 'verde', ella: 'verde' });
+      setMetas([]);
+      setFechasEspeciales([]);
+      setRuletaPersonalizada(null);
+      setSesionMusica(null);
+      setAlbum([]);
+      setUbicacionPareja(null);
+      setIsPremium(false);
     } catch (error) {
       Alert.alert('Error', 'No se pudo resetear la app.');
     }
@@ -827,6 +974,7 @@ export function AppProvider({ children }) {
     // Ubicación
     ubicacionPareja,
     actualizarUbicacion,
+    detenerCompartirUbicacion,
     // Premium
     isPremium,
     // Onboarding
@@ -873,3 +1021,4 @@ export function useApp() {
   }
   return context;
 }
+

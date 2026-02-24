@@ -4,9 +4,10 @@
 // Las credenciales se cargan desde variables de entorno
 // para mayor seguridad. Ver archivo .env
 
-import { initializeApp } from 'firebase/app';
-import { initializeAuth, getReactNativePersistence } from 'firebase/auth';
+import { getApp, getApps, initializeApp } from 'firebase/app';
+import { getAuth, getReactNativePersistence, initializeAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
+import { getStorage } from 'firebase/storage';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 // Configuración usando variables de entorno (más seguro)
@@ -20,15 +21,24 @@ const firebaseConfig = {
   measurementId: process.env.EXPO_PUBLIC_FIREBASE_MEASUREMENT_ID || "G-GWY5T3MH92"
 };
 
-// Inicializar Firebase
-const app = initializeApp(firebaseConfig);
+// Evita errores de doble inicialización en recargas de desarrollo/OTA.
+const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 
-// Auth con persistencia en AsyncStorage (para React Native)
-export const auth = initializeAuth(app, {
-  persistence: getReactNativePersistence(AsyncStorage)
-});
+let auth;
+try {
+  auth = initializeAuth(app, {
+    persistence: getReactNativePersistence(AsyncStorage)
+  });
+} catch {
+  auth = getAuth(app);
+}
+
+export { auth };
 
 // Firestore Database
 export const db = getFirestore(app);
+
+// Firebase Storage
+export const storage = getStorage(app);
 
 export default app;

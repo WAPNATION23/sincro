@@ -39,30 +39,35 @@ export default function AlbumScreen({ navigation }) {
 
     setLoading(true);
 
-    const result = useCamera
-      ? await ImagePicker.launchCameraAsync({
-          allowsEditing: true,
-          aspect: [1, 1],
-          quality: 0.8,
-        })
-      : await ImagePicker.launchImageLibraryAsync({
-          allowsEditing: true,
-          aspect: [1, 1],
-          quality: 0.8,
-        });
+    try {
+      const result = useCamera
+        ? await ImagePicker.launchCameraAsync({
+            allowsEditing: true,
+            aspect: [1, 1],
+            quality: 0.8,
+          })
+        : await ImagePicker.launchImageLibraryAsync({
+            allowsEditing: true,
+            aspect: [1, 1],
+            quality: 0.8,
+          });
 
-    setLoading(false);
-
-    if (!result.canceled && result.assets[0]) {
-      const newPhoto = {
-        id: Date.now().toString(),
-        uri: result.assets[0].uri,
-        fecha: new Date().toISOString(),
-      };
-      
-      if (agregarFotoAlbum) {
-        agregarFotoAlbum(newPhoto);
+      if (!result.canceled && result.assets[0]) {
+        const newPhoto = {
+          id: Date.now().toString(),
+          uri: result.assets[0].uri,
+          fecha: new Date().toISOString(),
+        };
+        
+        if (agregarFotoAlbum) {
+          await agregarFotoAlbum(newPhoto);
+        }
       }
+    } catch (error) {
+      console.error("Error picking/uploading image:", error);
+      Alert.alert('Error', 'Hubo un problema al procesar la imagen.');
+    } finally {
+      setLoading(false);
     }
   };
 

@@ -20,7 +20,7 @@ import { useApp } from '../context/AppContext';
 const { width } = Dimensions.get('window');
 
 export default function UbicacionScreen({ navigation }) {
-  const { pareja, isPremium, ubicacionPareja, actualizarUbicacion } = useApp();
+  const { pareja, isPremium, ubicacionPareja, actualizarUbicacion, detenerCompartirUbicacion } = useApp();
   const [miUbicacion, setMiUbicacion] = useState(null);
   const [compartiendo, setCompartiendo] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -37,6 +37,9 @@ export default function UbicacionScreen({ navigation }) {
     return () => {
       if (watchSubscription.current) {
         watchSubscription.current.remove();
+      }
+      if (detenerCompartirUbicacion) {
+        detenerCompartirUbicacion();
       }
     };
   }, []);
@@ -81,6 +84,9 @@ export default function UbicacionScreen({ navigation }) {
           { text: 'Configuración', onPress: () => Linking.openSettings() },
         ]
       );
+      if (detenerCompartirUbicacion) {
+        await detenerCompartirUbicacion();
+      }
       setLoading(false);
       return;
     }
@@ -121,6 +127,9 @@ export default function UbicacionScreen({ navigation }) {
     } catch (error) {
       Alert.alert('Error', 'No pudimos obtener tu ubicación. Intenta de nuevo.');
       setCompartiendo(false);
+      if (detenerCompartirUbicacion) {
+        await detenerCompartirUbicacion();
+      }
     }
     
     setLoading(false);
@@ -159,7 +168,15 @@ export default function UbicacionScreen({ navigation }) {
       );
       return;
     }
-    setCompartiendo(!compartiendo);
+    if (compartiendo) {
+      setCompartiendo(false);
+      if (detenerCompartirUbicacion) {
+        await detenerCompartirUbicacion();
+      }
+      return;
+    }
+
+    setCompartiendo(true);
   };
 
   const abrirMapa = () => {

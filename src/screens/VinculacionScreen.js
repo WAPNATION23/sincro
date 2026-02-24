@@ -19,6 +19,9 @@ export default function VinculacionScreen() {
   const [cargando, setCargando] = useState(false);
   const [esperando, setEsperando] = useState(false);
 
+  const normalizarEntradaCodigo = (valor = '') =>
+    valor.toUpperCase().replace(/\s+/g, '').replace(/[^A-Z0-9-]/g, '');
+
   const handleCrearPareja = async () => {
     setCargando(true);
     try {
@@ -33,14 +36,16 @@ export default function VinculacionScreen() {
   };
 
   const handleUnirsePareja = async () => {
-    if (!codigo.trim()) {
+    const codigoLimpio = normalizarEntradaCodigo(codigo);
+
+    if (!codigoLimpio) {
       Alert.alert('Código requerido', 'Ingresa el código que te compartió tu pareja');
       return;
     }
 
     setCargando(true);
     try {
-      await unirseAPareja(codigo.trim());
+      await unirseAPareja(codigoLimpio);
       Alert.alert('¡Conectados! 💕', 'Se han vinculado exitosamente');
     } catch (error) {
       Alert.alert('Error', error.message || 'Código no encontrado o expirado');
@@ -135,7 +140,7 @@ export default function VinculacionScreen() {
               <Text style={styles.instruccionesTitulo}>Pasos:</Text>
               <Text style={styles.instruccionItem}>1. Comparte este código con tu pareja</Text>
               <Text style={styles.instruccionItem}>2. Tu pareja debe abrir Sincro</Text>
-              <Text style={styles.instruccionItem}>3. Seleccionar "Unirme a pareja"</Text>
+              <Text style={styles.instruccionItem}>3. Seleccionar Unirme a pareja</Text>
               <Text style={styles.instruccionItem}>4. Ingresar el código</Text>
             </View>
 
@@ -160,7 +165,7 @@ export default function VinculacionScreen() {
         <View style={styles.header}>
           <Text style={styles.logo}>👑</Text>
           <Text style={styles.titulo}>Crear Pareja</Text>
-          <Text style={styles.subtitulo}>Genera un código único</Text>
+          <Text style={styles.subtitulo}>Genera un código único de 6 caracteres</Text>
         </View>
 
         <View style={styles.content}>
@@ -205,23 +210,23 @@ export default function VinculacionScreen() {
 
       <View style={styles.content}>
         <View style={styles.inputContainer}>
-          <Text style={styles.inputLabel}>Código de pareja</Text>
+          <Text style={styles.inputLabel}>Código de pareja (6 caracteres)</Text>
           <TextInput
             style={styles.input}
             value={codigo}
-            onChangeText={setCodigo}
-            placeholder="AMOR-1234"
+            onChangeText={(text) => setCodigo(normalizarEntradaCodigo(text))}
+            placeholder="ABC123"
             placeholderTextColor="#9CA3AF"
             autoCapitalize="characters"
             autoCorrect={false}
-            maxLength={9}
+            maxLength={12}
           />
         </View>
 
         <TouchableOpacity 
-          style={[styles.crearBtn, !codigo.trim() && styles.btnDisabled]}
+          style={[styles.crearBtn, !normalizarEntradaCodigo(codigo) && styles.btnDisabled]}
           onPress={handleUnirsePareja}
-          disabled={cargando || !codigo.trim()}
+          disabled={cargando || !normalizarEntradaCodigo(codigo)}
         >
           {cargando ? (
             <ActivityIndicator color="#FFFFFF" />
@@ -232,7 +237,7 @@ export default function VinculacionScreen() {
 
         <View style={styles.infoCard}>
           <Text style={styles.infoTexto}>
-            Pídele a tu pareja que abra Sincro, seleccione "Crear pareja" 
+            Pídele a tu pareja que abra Sincro, seleccione Crear pareja 
             y te comparta el código generado.
           </Text>
         </View>
